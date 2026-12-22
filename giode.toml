@@ -17,6 +17,7 @@ website = "https://xmhrnx.github.io/doclens/"
 licenses = "assets/licenses.json"   # refreshed on every build, shown in Settings
 
 [android]
+permissions = ["network"]
 min_sdk = 24
 # Google Play requires Android 16 (API 36) for new apps and updates since 31 Aug 2026
 target_sdk = 36

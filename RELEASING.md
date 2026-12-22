@@ -203,7 +203,7 @@ Answer:
 
 **Export compliance (Apple):** answered in the build. GoScan uses Apple's own
 encryption (the Keychain holds the app lock) and AES-256, a standard
-algorithm, for PDF passwords; it makes no network connections of its own: exempt, no documentation needed. If you make
+algorithm, for PDF passwords; release checks use HTTPS. If you make
 the app available in France, App Store Connect may still ask for the French
 encryption declaration.
 

@@ -5,6 +5,7 @@ package main
 import (
 	"bytes"
 	"embed"
+	"github.com/xmhrnx/doclens/internal/selfupdate"
 	"image"
 	"image/png"
 	"log"
@@ -77,6 +78,7 @@ func main() {
 		log.Fatal(err)
 	}
 	u = ui.New(app, store, ui.Assets{Font: bold, Licenses: licensesJSON, Logo: logo})
+	defer selfupdate.Config(app).Start().Stop()
 	if err := app.Run(u.View); err != nil {
 		log.Fatal(err)
 	}

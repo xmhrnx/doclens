@@ -44,6 +44,11 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+      - name: Embed release tag for automatic updates
+        shell: bash
+        env:
+          UPDATE_TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+        run: printf '%s\n' "$UPDATE_TAG" > internal/selfupdate/release.txt
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
@@ -66,7 +71,8 @@ jobs:
           GIODE_WINDOWS_CERT_PASS: ${{ secrets.GIODE_WINDOWS_CERT_PASS }}
         run: |
           apk=""; if [ -n "$GIODE_KEYSTORE_PASS" ]; then apk="-release"; fi
-          giode build $apk android aab
+          go run github.com/xmhrnx/giode/autoupdate/cmd/directapk giode build $apk android
+          giode build $apk aab
       - uses: actions/upload-artifact@v4
         with:
           name: linux-${{ matrix.arch }}
@@ -90,6 +96,11 @@ jobs:
       IOS_PROFILE_BASE64: ${{ secrets.IOS_PROFILE_BASE64 }}
     steps:
       - uses: actions/checkout@v4
+      - name: Embed release tag for automatic updates
+        shell: bash
+        env:
+          UPDATE_TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+        run: printf '%s\n' "$UPDATE_TAG" > internal/selfupdate/release.txt
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
