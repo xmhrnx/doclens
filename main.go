@@ -78,8 +78,7 @@ func main() {
 		log.Fatal(err)
 	}
 	u = ui.New(app, store, ui.Assets{Font: bold, Licenses: licensesJSON, Logo: logo})
-	defer selfupdate.Config(app).Start().Stop()
-	if err := app.Run(u.View); err != nil {
+	if err := selfupdate.Updates.Run(app, u.View); err != nil {
 		log.Fatal(err)
 	}
 }

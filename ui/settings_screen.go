@@ -2,6 +2,7 @@ package ui
 
 import (
 	"fmt"
+	"github.com/xmhrnx/doclens/internal/selfupdate"
 	"image"
 	"strings"
 
@@ -116,6 +117,7 @@ func (s *settingsScreen) content() giode.Element {
 			s.auto, s.liveCapture(), s.skip, s.textSwitch()),
 		settingsGroup("Export", optionLabel("Page size"), s.size, optionLabel("Quality"), s.quality, s.margins, s.author),
 		settingsGroup("Appearance", s.theme),
+		selfupdate.Updates.Panel(),
 		settingsGroup("Privacy", s.lock, s.bioSwitch(),
 			giode.Text("GoScan locks when it leaves the screen. Your documents never leave this device unless you share them.", with(tCaption, giode.Styles{LineHeight: 19}))),
 		s.signatures(),
